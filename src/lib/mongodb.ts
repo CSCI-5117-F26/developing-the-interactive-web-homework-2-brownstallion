@@ -11,4 +11,4 @@ const options: MongoClientOptions = {
 export const client = new MongoClient(env.MONGODB_URI, options);
 attachDatabasePool(client);
 
-export const db = client.db('todoapp');
+export const db = client.db('hw2-db');
