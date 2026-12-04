@@ -7,3 +7,11 @@ export type Todo = {
 };
 
 const col = db.collection("todos");
+
+export async function listTodos(userId: string, done = false): Promise<Todo[]> {
+
+}
+
+export async function createTodo(userId: string, text: string) {
+    await col.insertOne({ userId, text, done: false, createdAt: new Date() });
+}
