@@ -1,7 +1,7 @@
 import type { Handle } from '@sveltejs/kit'
-import { auth } from '$lib/auth/auth';
+import { auth } from '#lib/auth/auth';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
-import { building } from '$app/environment';
+import { building } from '$app/env';
 
 export const handle: Handle = async ({ event, resolve }) => {
     const session = await auth.api.getSession({

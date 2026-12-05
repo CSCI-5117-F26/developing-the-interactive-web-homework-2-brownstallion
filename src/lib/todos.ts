@@ -1,4 +1,4 @@
-import { db } from "$lib/mongodb";
+import { db } from "#lib/mongodb";
 export type Todo = {
     id: string;
     text: string;

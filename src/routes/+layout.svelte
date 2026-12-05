@@ -1,6 +1,6 @@
 <script lang="ts">
 	import favicon from "#lib/assets/favicon.svg";
-	import { authClient } from "$lib/auth/client";
+	import { authClient } from "#lib/auth/client";
 	import { goto } from "$app/navigation";
 	import type { LayoutProps } from "./$types";
 

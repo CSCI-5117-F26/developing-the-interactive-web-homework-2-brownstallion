@@ -29,6 +29,7 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
+		"@better-auth/mongo-adapter": "^1.7.29",
 		"@vercel/functions": "^3.12.1",
 		"atlas": "^1.0.0-alpha.0",
 		"better-auth": "^1.7.29",
