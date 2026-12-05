@@ -1,4 +1,5 @@
 import { db } from "#lib/mongodb";
+import { ObjectId } from "mongodb";
 export type Todo = {
     id: string;
     text: string;
@@ -6,18 +7,17 @@ export type Todo = {
     createdAt: string;
 };
 
-const col = db.collection("todos");
+export const todos = db.collection("todos");
 
-export async function listTodos(userId: string, done = false): Promise<Todo[]> {
-    const docs = await col.find({ userId, done }).sort({ createdAt: -1 }).toArray();
-    return docs.map((d) => ({
+export  function toTodo(d: any): Todo {
+    return {
         id: d._id.toString(),
-        text: d.text as string,
-        done: d.done as boolean,
-        createdAt: (d.createdAt as Date).toISOString()
-    }));
+        title: d.title,
+        done: d.done,
+        createdAt: new Date(d.createdAt).toISOString()
+    };
 }
 
-export async function createTodo(userId: string, text: string) {
-    await col.insertOne({ userId, text, done: false, createdAt: new Date() });
+export function oid(id: string) {
+    return ObjectId.isValid(id) ? new ObjectId(id): null;
 }
