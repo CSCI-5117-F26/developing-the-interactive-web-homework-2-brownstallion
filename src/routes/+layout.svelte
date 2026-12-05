@@ -1,8 +1,15 @@
 <script lang="ts">
-	import favicon from '#lib/assets/favicon.svg';
-	import type { LayoutProps } from './$types';
+	import favicon from "#lib/assets/favicon.svg";
+	import { authClient } from "$lib/auth/client";
+	import { goto } from "$app/navigation";
+	import type { LayoutProps } from "./$types";
 
-	let { children }: LayoutProps = $props();
+	let { data, children }: LayoutProps = $props();
+
+	async function logout() {
+		await authClient.signOut();
+		await goto("/", {invalidateAll: true });
+	}
 </script>
 
 <svelte:head>
