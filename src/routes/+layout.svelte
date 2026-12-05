@@ -16,4 +16,11 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
+{#if data.user}
+<header>
+	<span>{data.user.email}</span>
+		<button onclick={logout}>Log out</button>
+</header>
+{/if}
+
 {@render children()}
