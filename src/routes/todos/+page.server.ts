@@ -14,6 +14,12 @@ export const actions: Actions = {
     add: async ({ request, locals }) => {
         if (!locals.user) redirect(303, "/");
         const title = String((await request.formData()).get("title") ?? "").trim();
-        
-    }
+        if (!title) return fail(400, { error: "Title is required" });
+        await todos.insertOne({
+            userId: locals.user.id,
+            title,
+            dont: false,
+            createdAt: new Date()
+        });
+    },
 };
