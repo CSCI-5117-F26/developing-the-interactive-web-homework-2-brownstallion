@@ -1,10 +1,13 @@
-import { fail } from "@sveltejs/kit";
-import { requireUser } from "$lib/auth/guard";
-import { createTodo, listTodos } from "$lib/todos";
-import type { Actions, PageServerLoad } from "./$types";
+import { redirect, fail } from "@sveltejs/kit";
+import type { todos, toTodo, oid } from "#lib/todos";
 
-export const load: PageServerLoad = async ({ locals }) => {
-    const user = requireUser(locals);
+export const load = async ({ locals }) => {
+    if (!locals.user) redirect(303, "/");
+    const docs = await todos
+        .find({ userId: locals.user.id, done: false })
+        .sort({ createdAt: -1 })
+        .toArray();
+    return { todos: docs.map(toTodo) };
 };
 
 export const actions: Actions = {};
