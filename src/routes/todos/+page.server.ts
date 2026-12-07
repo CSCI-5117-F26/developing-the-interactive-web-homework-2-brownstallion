@@ -22,4 +22,9 @@ export const actions: Actions = {
             createdAt: new Date()
         });
     },
+    complete: async ({ request, locals }) => {
+        if (!locals.user) redirect(303, "/");
+        const id = oid(String((await request.formData()).get("id")));
+        if (id) await todos.updateOne({ _id: id, userId: locals.user.id }, { $set: { done: true } });
+    },
 };

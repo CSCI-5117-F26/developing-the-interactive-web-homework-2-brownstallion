@@ -2,7 +2,7 @@ import { db } from "#lib/mongodb";
 import { ObjectId } from "mongodb";
 export type Todo = {
     id: string;
-    text: string;
+    title: string;
     done: boolean;
     createdAt: string;
 };
