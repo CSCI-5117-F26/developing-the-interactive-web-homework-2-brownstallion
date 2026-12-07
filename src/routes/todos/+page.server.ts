@@ -10,4 +10,10 @@ export const load = async ({ locals }) => {
     return { todos: docs.map(toTodo) };
 };
 
-export const actions: Actions = {};
+export const actions: Actions = {
+    add: async ({ request, locals }) => {
+        if (!locals.user) redirect(303, "/");
+        const title = String((await request.formData()).get("title") ?? "").trim();
+        
+    }
+};
