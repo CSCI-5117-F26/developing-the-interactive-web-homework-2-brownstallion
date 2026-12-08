@@ -13,4 +13,8 @@ export const load = async ({ locals, params }) => {
     return { category: params.category, todos: docs.map(toTodo) };
 };
 
-export const actions = {};
+export const actions = {
+    add: async ({ request, locals, params }) => {},
+    complete: async ({ request, locals }) => {},
+    delete: async ({ request, locals })
+};
