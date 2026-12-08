@@ -21,6 +21,10 @@
     {/each}
 </ul>
 
+<form method="POST" action="?/addCategory" use:enhance>
+
+</form>
+
 <form method = "POST" action="?/add" use:enhance>
     <input name="title" placeholder="New todo" required/>
     <button>Add</button>
