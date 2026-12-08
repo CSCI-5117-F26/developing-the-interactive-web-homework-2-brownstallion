@@ -24,6 +24,12 @@ export const actions = {
         if (!title) return fail(400, { error: "Title is required" });
         await todos.updateOne({ _id: id, userId: locals.user.id }, { $set: { title } });
     },
+    setCategory: async ({ request, params, locals }) => {
+        if (!locals.user) redirect(303, "/");
+        const id = oid(params.id);
+        if (!id) error(404, "Todo not found");
+        
+    },
     toggle: async ({ params, locals }) => {
         if (!locals.user) redirect(303, "/");
         const id = oid(params.id);
