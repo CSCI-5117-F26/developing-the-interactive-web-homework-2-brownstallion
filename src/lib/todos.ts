@@ -31,7 +31,10 @@ export function toCategory(d: any): Category {
     return { id: d._id.toString(), name: d.name };
 }
 
-export async function listCategories(userId: string): Promise<Category[]> {}
+export async function listCategories(userId: string): Promise<Category[]> {
+    const docs = await categories.find({ userId }).sort({ name: 1 }).toArray();
+    return docs.map(toCategory);
+}
 
 export async function categoryExists(userId: string, name: string) {}
 
