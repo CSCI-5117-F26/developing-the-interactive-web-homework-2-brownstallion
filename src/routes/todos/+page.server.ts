@@ -22,6 +22,7 @@ export const actions = {
             userId: locals.user.id,
             title,
             done: false,
+            category: null,
             createdAt: new Date()
         });
     },
@@ -34,5 +35,7 @@ export const actions = {
         if (!locals.user) redirect(303, "/");
         const id = oid(String((await request.formData()).get("id")));
         if (id) await todos.deleteOne({ _id: id, userId: locals.user.id });
-    }
+    },
+    addCategory: async ({ request, locals }) => {},
+    deleteCategory: async ({ request, locals }) => {}
 };
