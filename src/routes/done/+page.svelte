@@ -18,4 +18,7 @@
             <button>Delete</button>
         </form>
     </li>
+    {:else}
+        <li>Nothing completed yet</li>
+    {/each}
 </ul>

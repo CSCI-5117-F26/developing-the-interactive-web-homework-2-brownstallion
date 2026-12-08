@@ -25,6 +25,6 @@
         </form>
     </li>
     {:else}
-    <li>Nothing to do</li>
+        <li>Nothing to do</li>
     {/each}
 </ul>
