@@ -16,6 +16,9 @@
             <button>Delete category</button>
         </form>
     </li>
+    {:else}
+        <li>No categories yet</li>
+    {/each}
 </ul>
 
 <form method = "POST" action="?/add" use:enhance>
