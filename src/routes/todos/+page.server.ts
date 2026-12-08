@@ -44,5 +44,9 @@ export const actions = {
         if (existing) return fail(400, { categoryError: "Category already exists" });
         await categories.insertOne({ userId: locals.user.id, name });
     },
-    deleteCategory: async ({ request, locals }) => {}
+    deleteCategory: async ({ request, locals }) => {
+        if (!locals.user) redirect(303, "/");
+        const id = oid(String((await request.formData()).get("id")));
+        if (id) await categories.deleteOne({ _id: id, userId: locals.user.id });
+    }
 };
