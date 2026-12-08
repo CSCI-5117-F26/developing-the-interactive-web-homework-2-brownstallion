@@ -25,7 +25,9 @@
     <input name="name" placeholder="New category" required/>
     <button>Add category</button>
 </form>
+{#if form?.categoryError}<p>{form.categoryError}</p>{/if}
 
+<h2>All active todos</h2>
 <form method = "POST" action="?/add" use:enhance>
     <input name="title" placeholder="New todo" required/>
     <button>Add</button>
