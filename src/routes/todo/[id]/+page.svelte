@@ -14,7 +14,7 @@
 {#if form?.error}<p>{form.error}</p>{/if}
 
 <form method="POST" action="?/toggle" use:enhance>
-
+    <button>{data.todo.done ? "Mark not done" : "Mark done"}</button>
 </form>
 <form method="POST" action="?/delete">
 
