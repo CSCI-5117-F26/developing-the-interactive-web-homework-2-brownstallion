@@ -1,6 +1,5 @@
 <script lang="ts">
     import { enhance } from "$app/forms";
-	import { fromJSONSchema } from "better-auth";
     let { data, form } = $props();
 </script>
 
