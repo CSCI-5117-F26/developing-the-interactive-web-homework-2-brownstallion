@@ -17,6 +17,7 @@
     <button>{data.todo.done ? "Mark not done" : "Mark done"}</button>
 </form>
 <form method="POST" action="?/delete">
-
+    <button>Delete</button>
 </form>
 
+<a href="/todos">Back to todos</a>
