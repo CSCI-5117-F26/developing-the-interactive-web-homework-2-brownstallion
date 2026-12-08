@@ -6,6 +6,13 @@
 <h1>My Todos</h1>
 <a href="/done">View completed todos</a>
 
+<h2>Categories</h2>
+<ul>
+    <li>
+        
+    </li>
+</ul>
+
 <form method = "POST" action="?/add" use:enhance>
     <input name="title" placeholder="New todo" required/>
     <button>Add</button>
