@@ -36,7 +36,9 @@ export async function listCategories(userId: string): Promise<Category[]> {
     return docs.map(toCategory);
 }
 
-export async function categoryExists(userId: string, name: string) {}
+export async function categoryExists(userId: string, name: string) {
+    return (await categories.findOne({ userId, name })) !== null;
+}
 
 export function oid(id: string) {
     return ObjectId.isValid(id) ? new ObjectId(id): null;
