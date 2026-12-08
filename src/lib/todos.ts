@@ -15,13 +15,15 @@ export type Category = {
 };
 
 export const todos = db.collection("todos");
+export const categories = db.collection("categories");
 
 export  function toTodo(d: any): Todo {
     return {
         id: d._id.toString(),
         title: d.title,
         done: d.done,
-        createdAt: new Date(d.createdAt).toISOString()
+        createdAt: new Date(d.createdAt).toISOString(),
+        category: d.category ?? null
     };
 }
 
