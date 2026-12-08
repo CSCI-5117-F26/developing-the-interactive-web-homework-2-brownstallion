@@ -1,5 +1,5 @@
 import { redirect, fail } from "@sveltejs/kit";
-import type { todos, toTodo, oid } from "#lib/todos";
+import { todos, toTodo, oid } from "#lib/todos";
 
 export const load = async ({ locals }) => {
     if (!locals.user) redirect(303, "/");
@@ -18,7 +18,7 @@ export const actions = {
         await todos.insertOne({
             userId: locals.user.id,
             title,
-            dont: false,
+            done: false,
             createdAt: new Date()
         });
     },
@@ -30,6 +30,6 @@ export const actions = {
     delete: async ({ request, locals }) => {
         if (!locals.user) redirect(303, "/");
         const id = oid(String((await request.formData()).get("id")));
-        if (id) await todos.deleteOne({ _id: id, userId, locals.user.id });
+        if (id) await todos.deleteOne({ _id: id, userId: locals.user.id });
     }
 };
