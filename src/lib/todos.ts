@@ -27,7 +27,9 @@ export  function toTodo(d: any): Todo {
     };
 }
 
-export function toCategory(d: any): Category {}
+export function toCategory(d: any): Category {
+    return { id: d._id.toString(), name: d.name };
+}
 
 export async function listCategories(userId: string): Promise<Category[]> {}
 
