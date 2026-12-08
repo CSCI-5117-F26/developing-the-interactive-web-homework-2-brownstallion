@@ -36,6 +36,13 @@ export const actions = {
         const id = oid(String((await request.formData()).get("id")));
         if (id) await todos.deleteOne({ _id: id, userId: locals.user.id });
     },
-    addCategory: async ({ request, locals }) => {},
+    addCategory: async ({ request, locals }) => {
+        if (!locals.user) redirect(303, "/");
+        const name = String((await request.formData()).get("name") ?? "").trim();
+        if (!name) return fail(400, { categoryError: "Category name is required" });
+        const existing = await categories.findOne({ userId: locals.user.id, name });
+        if (existing) return fail(400, { categoryError: "Category already exists" });
+        await categories.insertOne({ userId: locals.user.id, name });
+    },
     deleteCategory: async ({ request, locals }) => {}
 };
