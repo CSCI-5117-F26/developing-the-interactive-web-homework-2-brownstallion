@@ -3,9 +3,14 @@ import { todos, toTodo, oid, categoryExists } from "#lib/todos";
 
 export const load = async ({ locals, params }) => {
     if (!locals.user) redirect(303, "/");
-    if (!(await categoryExists(locals.user.id, done: true, category: params.category))) {
+    if (!(await categoryExists(locals.user.id, category: params.category))) {
         error(404, "Category not found");
     }
+    const docs = await todos
+        .find({ user.id: locals.user.id, done: true, category: params.category })
+        .sort({ createdAt: -1 })
+        .toArray();
+    return { category: params.category, todos: docs.map(toTodo) };
 };
 
 export const actions = {};
