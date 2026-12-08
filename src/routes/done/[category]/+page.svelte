@@ -20,4 +20,7 @@
             <button>Delete</button>
         </form>
     </li>
+    {:else}
+        <li>Nothing completed in this category</li>
+    {/each}
 </ul>
