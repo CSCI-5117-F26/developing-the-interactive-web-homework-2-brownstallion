@@ -16,7 +16,8 @@
             <button>Undo</button>
         </form>
         <form method="POST" action="?/delete" use:enhance style="display:inline">
-        
+            <input type="hidden" name="id" value={todo.id}/>
+            <button>Delete</button>
         </form>
     </li>
 </ul>
