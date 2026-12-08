@@ -11,3 +11,13 @@
     <button>Add</button>
 </form>
 {#if form?.error}<p>{form.error}</p>{/if}
+
+<ul>
+    {#each data.todos as todo (todo.id)}
+    <li>
+        <a href="/todo/{todo.id}">{todo.title}</a>
+        <form method="POST" action="?/complete" use:enhance style="display:inline">
+            
+        </form>
+    </li>
+</ul>
