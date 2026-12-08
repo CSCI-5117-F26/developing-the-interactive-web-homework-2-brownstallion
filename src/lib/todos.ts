@@ -1,10 +1,17 @@
 import { db } from "#lib/mongodb";
 import { ObjectId } from "mongodb";
+
 export type Todo = {
     id: string;
     title: string;
     done: boolean;
     createdAt: string;
+    category: string | null;
+};
+
+export type Category = {
+    id: string;
+    name: string;
 };
 
 export const todos = db.collection("todos");
