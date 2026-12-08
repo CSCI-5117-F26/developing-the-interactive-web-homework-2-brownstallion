@@ -33,6 +33,7 @@
 		"@vercel/functions": "^3.12.1",
 		"atlas": "^1.0.0-alpha.0",
 		"better-auth": "^1.7.29",
-		"mongodb": "^7.10.0"
+		"mongodb": "^7.10.0",
+		"simpledotcss": "^2.3.7"
 	}
 }
