@@ -20,7 +20,7 @@ export const actions = {
         if (!locals.user) redirect(303, "/");
         const id = oid(params.id);
         if (!id) error(404, "Todo not found");
-        const title = String((await request.formData()).get('title') ?? "").trim();
+        const title = String((await request.formData()).get("title") ?? "").trim();
         if (!title) return fail(400, { error: "Title is required" });
         await todos.updateOne({ _id: id, userId: locals.user.id }, { $set: { title } });
     },
