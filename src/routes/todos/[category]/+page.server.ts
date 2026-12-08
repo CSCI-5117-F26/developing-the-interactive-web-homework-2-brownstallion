@@ -19,6 +19,15 @@ export const actions = {
         if (!(await categoryExists(locals.user.id, params.category))) {
             error(404, "Category not found");
         }
+        const title = String((await request.formData()).get("title") ?? "").trim();
+        if (!title) return fail(400, { error: "Title is required" });
+        await todos.insertOne({
+            userId: locals.user.id,
+            title,
+            done: false,
+            category: params.category,
+            createdAt: new Date()
+        });
     },
     complete: async ({ request, locals }) => {},
     delete: async ({ request, locals })
