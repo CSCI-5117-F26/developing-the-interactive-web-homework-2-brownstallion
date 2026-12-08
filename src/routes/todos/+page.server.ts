@@ -7,7 +7,10 @@ export const load = async ({ locals }) => {
         .find({ userId: locals.user.id, done: false })
         .sort({ createdAt: -1 })
         .toArray();
-    return { todos: docs.map(toTodo) };
+    return {
+        todos: docs.map(toTodo),
+        categories: await listCategories(locals.user.id)
+    };
 };
 
 export const actions = {
