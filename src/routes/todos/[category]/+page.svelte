@@ -8,11 +8,13 @@
 <a href="/done/{encodeURIComponent(data.category)}">Completed in this category</a>
 
 <form method="POST" action="?/add" use:enhance>
-
+    <input name="title" placeholder="New todo in {data.category}" required/>
+    <button>Add</button>
 </form>
+{#if form?.error}<p>{form.error}</p>{/if}
 
 <ul>
     <li>
-        
+
     </li>
 </ul>
