@@ -5,6 +5,13 @@
 
 <h1>Done</h1>
 <a href="/todos">Back to todos</a>
+
+<h2>Categories</h2>
+<ul>
+    <li>
+        
+    </li>
+</ul>
 <ul>
     {#each data.todos as todo (todo.id)}
     <li>
