@@ -34,5 +34,9 @@ export const actions = {
         const id = oid(String((await request.formData()).get("id")));
         if (id) await todos.updateOne({ _id: id, userId: locals.user.id }, { $set: { done: true } });
     },
-    delete: async ({ request, locals })
+    delete: async ({ request, locals }) => {
+        if (!locals.user) redirect(303, "/");
+        const id = oid(String((await request.formData()).get("id")));
+        if (id) await todos.deleteOne({ _id: id, userId: locals.user.id });
+    }
 };
