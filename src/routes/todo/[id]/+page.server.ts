@@ -10,5 +10,9 @@ export const load = async ({ params, locals }) => {
     return { todo: toTodo(doc) }; 
 };
 
-export const actions = {}
+export const actions = {
+    save: async ({ request, params, loacls }) => {},
+    toggle: async ({ params, locals }) => {},
+    delete: async ({ params, locals }) => {}
+}
 
