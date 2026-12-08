@@ -4,7 +4,7 @@
 </script>
 
 <h1>Done</h1>
-
+<a href="/todos">Back to todos</a>
 <ul>
     {#each data.todos as todo (todo.id)}
     <li>
