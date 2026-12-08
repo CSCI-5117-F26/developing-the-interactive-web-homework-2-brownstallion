@@ -4,5 +4,5 @@
 </script>
 
 <h1>Todo</h1>
-<p>Status:</p>
-<p>Created:</p>
+<p>Status: {data.todo.done ? "Done": "Not done"}</p>
+<p>Created: { new Date(data.todo.createdAt).toLocaleString()}</p>
