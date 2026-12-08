@@ -8,8 +8,11 @@
 <p>Created: { new Date(data.todo.createdAt).toLocaleString()}</p>
 
 <form method="POST" action="?/save" use:enhance>
-
+    <input name="title" value={data.todo.title} required />
+    <button>Save</button>
 </form>
+{#if form?.error}<p>{form.error}</p>{/if}
+
 <form method="POST" action="?/toggle" use:enhance>
 
 </form>
