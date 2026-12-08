@@ -8,8 +8,12 @@
 
 <h2>Categories</h2>
 <ul>
+    {#each data.categories as cat (cat.id)}
     <li>
+        <a href="/todos/{encodeURIComponent(cat.name)}">{cat.name}</a>
+        <form method="POST" action="?/deleteCategory" use:enhance style="display:inline">
         
+        </form>
     </li>
 </ul>
 
