@@ -19,7 +19,14 @@ export const actions = {
         if (!title) return fail(400, { error: "Title is required" });
         await todos.updateOne({ _id: id, userId: locals.user.id }, { $set: { title } });
     },
-    toggle: async ({ params, locals }) => {},
+    toggle: async ({ params, locals }) => {
+        if (!locals.user) redirect(303, "/");
+        const id = oid(params.id);
+        if (!id) error(404, "Todo not found");
+        const doc = await todos.findOne({ _id: id, userId: locals.user.id });
+        if (!doc) error(404, "Todo not found");
+        await todos.updateOne({ _id: id }, { $set: { done: !doc.done } });
+    },
     delete: async ({ params, locals }) => {}
 }
 
