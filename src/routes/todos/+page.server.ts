@@ -1,5 +1,5 @@
 import { redirect, fail } from "@sveltejs/kit";
-import { todos, toTodo, oid } from "#lib/todos";
+import { todos, toTodo, oid, categories, listCategories } from "#lib/todos";
 
 export const load = async ({ locals }) => {
     if (!locals.user) redirect(303, "/");
