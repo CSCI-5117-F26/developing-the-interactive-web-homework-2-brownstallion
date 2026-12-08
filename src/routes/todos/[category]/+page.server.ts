@@ -6,6 +6,11 @@ export const load = async ({ locals, params }) => {
     if (!(await categoryExists(locals.user.id, params.category))) {
         error(404, "Category not found");
     }
+    const docs = await todos
+        .find({ userId: locals.user.id, done: false, category: params.category })
+        .sort({ createdAt: -1 })
+        .toArray();
+    return { category: params.category, todos: docs.map(toTodo) };
 };
 
 export const actions = {};
