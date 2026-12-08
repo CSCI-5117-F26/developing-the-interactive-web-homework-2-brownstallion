@@ -15,7 +15,13 @@
 {#if form?.error}<p>{form.error}</p>{/if}
 
 <form method="POST" action="?/setCategory" use:enhance>
-
+    <select name="category">
+        <option value="" selected={data.todo.category === null}>None</option>
+        {#each data.categories as cat (cat.id)}
+            <option value={cat.name} selected={data.todo.category === cat.name}>{cat.name}</option>
+        {/each}
+    </select>
+    <button>Change category</button>
 </form>
 {#if form?.categoryError}<p>{form.categoryError}</p>{/if}
 
