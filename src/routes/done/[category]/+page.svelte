@@ -12,7 +12,8 @@
     <li>
         <a href="/todo/{todo.id}">{todo.title}</a>
         <form method="POST" action="?/undo" use:enhance style="display:inline">
-        
+            <input type="hidden" name="id" value={todo.id}/>
+            <button>Undo</button>
         </form>
         <form method="POST" action="?/delete" use:enhance style="display:inline">
         
