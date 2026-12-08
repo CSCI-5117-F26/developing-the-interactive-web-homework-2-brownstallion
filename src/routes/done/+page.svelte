@@ -4,3 +4,13 @@
 </script>
 
 <h1>Done</h1>
+
+<ul>
+    {#each data.todos as todo (todo.id)}
+    <li>
+        <a href="/todo/{todo.id}">{todo.title}</a>
+        <form method="POST" action="?/undo" use:enhance style="display:inline">
+        
+        </form>
+    </li>
+</ul>
