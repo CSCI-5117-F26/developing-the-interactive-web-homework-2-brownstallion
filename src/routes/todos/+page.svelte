@@ -12,7 +12,8 @@
     <li>
         <a href="/todos/{encodeURIComponent(cat.name)}">{cat.name}</a>
         <form method="POST" action="?/deleteCategory" use:enhance style="display:inline">
-        
+            <input type="hidden" name="id" value={cat.id}/>
+            <button>Delete category</button>
         </form>
     </li>
 </ul>
