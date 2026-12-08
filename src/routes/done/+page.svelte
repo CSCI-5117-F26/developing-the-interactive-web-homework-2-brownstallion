@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { categories } from "#lib/todos.js";
     import { enhance } from "$app/forms";
     let { data, form } = $props();
 </script>
@@ -8,10 +9,16 @@
 
 <h2>Categories</h2>
 <ul>
+    {#each data.categories as cat (cat.id)}
     <li>
-        
+        <a href="/done/{encodeURIComponent(cat.name)}">{cat.name}</a>
     </li>
+    {:else}
+        <li>No categories yet</li>
+    {/each}
 </ul>
+
+<h2>All completed todos</h2>
 <ul>
     {#each data.todos as todo (todo.id)}
     <li>
