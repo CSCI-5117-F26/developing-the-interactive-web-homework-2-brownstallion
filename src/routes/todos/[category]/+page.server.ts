@@ -14,7 +14,12 @@ export const load = async ({ locals, params }) => {
 };
 
 export const actions = {
-    add: async ({ request, locals, params }) => {},
+    add: async ({ request, locals, params }) => {
+        if (!locals.user) redirect(303, "/");
+        if (!(await categoryExists(locals.user.id, params.category))) {
+            error(404, "Category not found");
+        }
+    },
     complete: async ({ request, locals }) => {},
     delete: async ({ request, locals })
 };
