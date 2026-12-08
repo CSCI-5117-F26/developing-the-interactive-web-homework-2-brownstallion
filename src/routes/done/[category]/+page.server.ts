@@ -7,7 +7,7 @@ export const load = async ({ locals, params }) => {
         error(404, "Category not found");
     }
     const docs = await todos
-        .find({ user.id: locals.user.id, done: true, category: params.category })
+        .find({ userId: locals.user.id, done: true, category: params.category })
         .sort({ createdAt: -1 })
         .toArray();
     return { category: params.category, todos: docs.map(toTodo) };

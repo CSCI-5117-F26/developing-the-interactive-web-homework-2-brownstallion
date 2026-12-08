@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { categories } from "#lib/todos.js";
     import { enhance } from "$app/forms";
     let { data, form } = $props();
 </script>
