@@ -22,7 +22,8 @@
 </ul>
 
 <form method="POST" action="?/addCategory" use:enhance>
-
+    <input name="name" placeholder="New category" required/>
+    <button>Add category</button>
 </form>
 
 <form method = "POST" action="?/add" use:enhance>
