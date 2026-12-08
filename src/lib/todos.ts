@@ -27,6 +27,12 @@ export  function toTodo(d: any): Todo {
     };
 }
 
+export function toCategory(d: any): Category {}
+
+export async function listCategories(userId: string): Promise<Category[]> {}
+
+export async function categoryExists(userId: string, name: string) {}
+
 export function oid(id: string) {
     return ObjectId.isValid(id) ? new ObjectId(id): null;
 }
