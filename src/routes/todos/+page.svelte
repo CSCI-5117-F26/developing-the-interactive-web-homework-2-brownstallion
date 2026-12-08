@@ -25,4 +25,7 @@
             <button>Delete</button>
         </form>
     </li>
+    {:else}
+    <li>Nothing to do</li>
+    {/each}
 </ul>
