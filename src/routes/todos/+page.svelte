@@ -1,4 +1,13 @@
 <script lang="ts">
     import { enhance } from "$app/forms";
+	import { fromJSONSchema } from "better-auth";
     let { data, form } = $props();
 </script>
+
+<h1>My Todos</h1>
+
+<form method = "POST" action="?/add" use:enhance>
+    <input name="title" placeholder="New todo" required/>
+    <button>Add</button>
+</form>
+{#if form?.error}<p>{form.error}</p>{/if}
