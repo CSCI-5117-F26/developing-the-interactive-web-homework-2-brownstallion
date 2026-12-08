@@ -28,7 +28,14 @@ export const actions = {
         if (!locals.user) redirect(303, "/");
         const id = oid(params.id);
         if (!id) error(404, "Todo not found");
-        
+        const name = String((await request.formData()).get("category") ?? "");
+        if (name && !(await categoryExists(locals.user.id, name))) {
+            return fail(400, { categoryError: "Category does not exist" });
+        }
+        await todos.updateOne(
+            { _id: id, userId: locals.user.id },
+            { $set: { category: name || null } }
+        );
     },
     toggle: async ({ params, locals }) => {
         if (!locals.user) redirect(303, "/");
