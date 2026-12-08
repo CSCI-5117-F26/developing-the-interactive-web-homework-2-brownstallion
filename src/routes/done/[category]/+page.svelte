@@ -8,7 +8,14 @@
 <a href="/todos/{encodeURIComponent(data.category)}">Active todos in this catgory</a>
 
 <ul>
+    {#each data.todos as todo (todo.id)}
     <li>
+        <a href="/todo/{todo.id}">{todo.title}</a>
+        <form method="POST" action="?/undo" use:enhance style="display:inline">
         
+        </form>
+        <form method="POST" action="?/delete" use:enhance style="display:inline">
+        
+        </form>
     </li>
 </ul>
