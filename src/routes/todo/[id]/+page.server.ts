@@ -27,6 +27,11 @@ export const actions = {
         if (!doc) error(404, "Todo not found");
         await todos.updateOne({ _id: id }, { $set: { done: !doc.done } });
     },
-    delete: async ({ params, locals }) => {}
-}
+    delete: async ({ params, locals }) => {
+        if (!locals.user) redirect(303, "/");
+        const id = oid(params.id);
+        if (id) await todos.deleteOne({ _id: id, userId: locals.user.id });
+        redirect(303, "/todos");
+    }
+};
 
